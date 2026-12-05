@@ -1,0 +1,40 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MailFlow{% endblock %} · MailFlow</title>
+  <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <noscript><style>#page-loader { display: none; } .reveal { opacity: 1; transform: none; }</style></noscript>
+</head>
+<body>
+  <div id="page-loader" aria-hidden="true"><div class="loader-envelope">✉</div></div>
+
+  <header class="topbar">
+    <a class="brand" href="{% url 'dashboard' %}"><span class="brand-icon">✉</span> MailFlow</a>
+    <nav>
+      {% with name=request.resolver_match.url_name %}
+      <a href="{% url 'dashboard' %}" class="{% if name == 'dashboard' %}active{% endif %}">Dashboard</a>
+      <a href="{% url 'contacts' %}" class="{% if name == 'contacts' %}active{% endif %}">Contacts</a>
+      <a href="{% url 'outbox' %}" class="{% if name == 'outbox' %}active{% endif %}">Outbox</a>
+      <a href="{% url 'compose' %}" class="btn btn-primary btn-sm {% if name == 'compose' %}active{% endif %}">+ New email</a>
+      {% endwith %}
+    </nav>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">MailFlow · Laboratory Work N2 · Django {{ django_version }}</footer>
+
+  <div id="toasts" aria-live="polite"></div>
+  {% if messages %}
+    <script id="server-messages" type="application/json">[{% for m in messages %}{"level": "{{ m.tags|escapejs }}", "text": "{{ m|escapejs }}"}{% if not forloop.last %},{% endif %}{% endfor %}]</script>
+  {% endif %}
+  {% csrf_token %}
+  <script src="{% static 'js/app.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

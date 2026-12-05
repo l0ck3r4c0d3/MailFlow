@@ -1,0 +1,45 @@
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============5640942200328583879=="
+Subject: Invitation to the Web Development Meetup, Liga!
+From: MailFlow <noreply@mailflow.local>
+To: Liga Kalnina <liga.kalnina@example.com>
+Date: Sat, 05 Dec 2026 11:04:08 +0000
+Message-ID: <179646864842.9804.11432376166964435614@fallen>
+
+--===============5640942200328583879==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello Liga Kalnina,
+
+We are happy to invite you to our Web Development Meetup on Friday, 12 Decemb=
+er at 18:00 in room 304.
+
+We will show Django and React projects made in Laboratory Work N2. The invita=
+tion was sent to liga.kalnina@example.com.
+
+See you there!
+MailFlow team
+
+--===============5640942200328583879==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<div style=3D"font-family:Segoe UI,Arial,sans-serif;font-size:15px;color:#1f2=
+937"><p>Hello Liga Kalnina,</p>
+
+<p>We are happy to invite you to our Web Development Meetup on Friday, 12 Dec=
+ember at 18:00 in room 304.</p>
+
+<p>We will show Django and React projects made in Laboratory Work N2. The inv=
+itation was sent to liga.kalnina@example.com.</p>
+
+<p>See you there!<br>MailFlow team</p><hr style=3D"border:none;border-top:1px=
+ solid #e5e7eb"><p style=3D"color:#6b7280;font-size:12px">Sent with MailFlow<=
+/p></div>
+
+--===============5640942200328583879==--
+
+-------------------------------------------------------------------------------

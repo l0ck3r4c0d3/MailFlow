@@ -1,0 +1,25 @@
+{% extends 'mailer/base.html' %}
+{% block title %}Outbox{% endblock %}
+{% block content %}
+<div class="page-title reveal">
+  <h1>Outbox <span class="pill">{{ emails|length }}</span></h1>
+  <p class="muted">Messages exactly as the mail server would receive them. Mode: <strong>{{ mail_mode }}</strong>.</p>
+</div>
+
+{% for e in emails %}
+<details class="card outbox-item reveal" style="--i:{{ forloop.counter|add:0 }}" {% if forloop.first %}open{% endif %}>
+  <summary>
+    <span class="avatar sm">✉</span>
+    <span class="outbox-subject"><strong>{{ e.subject }}</strong><small class="muted">To: {{ e.to }}</small></span>
+    <small class="muted">{{ e.date|date:"d.m.Y H:i:s" }}</small>
+  </summary>
+  <div class="mail-window"><div class="mail-body">{{ e.body }}</div></div>
+</details>
+{% empty %}
+<section class="card reveal">
+  <div class="empty"><div class="empty-icon">📭</div>
+    <p>{% if 'SMTP' in mail_mode %}Emails are delivered by the SMTP server, so they are not stored locally.{% else %}Nothing sent yet. <a href="{% url 'compose' %}">Write an email →</a>{% endif %}</p>
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

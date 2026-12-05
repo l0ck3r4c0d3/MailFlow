@@ -1,0 +1,57 @@
+{% extends 'mailer/base.html' %}
+{% block title %}Contacts{% endblock %}
+{% block content %}
+<div class="page-title reveal">
+  <h1>Contacts <span class="pill" id="contact-count">{{ contacts|length }}</span></h1>
+  <p class="muted">Your mailing list. Add people one by one or import a CSV file with <code>name,email</code> rows.</p>
+</div>
+
+<div class="grid-2">
+  <section class="card reveal" style="--i:1">
+    <h2>Add contact</h2>
+    <form id="contact-form" action="{% url 'api_contact_add' %}" method="post" novalidate>
+      <label>Name
+        <input name="name" maxlength="120" placeholder="e.g. Anna Berzina" required>
+      </label>
+      <label>Email
+        <input name="email" type="email" placeholder="anna@example.com" required>
+      </label>
+      <p class="field-error" data-error-for="__all__"></p>
+      <button class="btn btn-primary" type="submit">Add contact</button>
+    </form>
+  </section>
+
+  <section class="card reveal" style="--i:2">
+    <h2>Import from CSV</h2>
+    <form id="import-form" action="{% url 'contacts_import' %}" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <label class="dropzone" id="dropzone">
+        <input type="file" name="file" accept=".csv" hidden>
+        <span class="dropzone-icon">⇪</span>
+        <span class="dropzone-text">Drop a .csv file here or <u>browse</u></span>
+      </label>
+      <button class="btn" type="submit" id="import-btn" disabled>Import</button>
+    </form>
+  </section>
+</div>
+
+<section class="card reveal" style="--i:3">
+  <div class="card-head">
+    <h2>Mailing list</h2>
+    <input id="contact-search" class="search" type="search" placeholder="Search name or email…">
+  </div>
+  <ul class="contact-list" id="contact-list" data-delete-url="{% url 'api_contact_delete' 0 %}" data-compose-url="{% url 'compose' %}">
+    {% for c in contacts %}
+      <li class="contact" data-id="{{ c.pk }}" data-search="{{ c.name|lower }} {{ c.email }}">
+        <span class="avatar">{{ c.name|first|upper }}</span>
+        <span class="contact-info"><strong>{{ c.name }}</strong><small>{{ c.email }}</small></span>
+        <a class="btn btn-sm" href="{% url 'compose' %}?to={{ c.pk }}">Email</a>
+        <button class="btn btn-sm btn-ghost-bad" data-delete title="Delete">✕</button>
+      </li>
+    {% endfor %}
+  </ul>
+  <div class="empty" id="contacts-empty" {% if contacts %}hidden{% endif %}>
+    <div class="empty-icon">👥</div><p>No contacts yet.</p>
+  </div>
+</section>
+{% endblock %}

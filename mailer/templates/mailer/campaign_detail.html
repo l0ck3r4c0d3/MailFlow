@@ -1,0 +1,41 @@
+{% extends 'mailer/base.html' %}
+{% block title %}{{ campaign.subject }}{% endblock %}
+{% block content %}
+<div class="page-title reveal">
+  <a href="{% url 'dashboard' %}" class="muted">← Dashboard</a>
+  <h1>{{ campaign.subject }}</h1>
+  <p class="muted">Created {{ campaign.created_at|date:"d.m.Y H:i" }}</p>
+</div>
+
+<section class="stats">
+  <div class="stat stat-ok reveal" style="--i:1"><span class="stat-label">Sent</span><span class="stat-value" data-count="{{ campaign.sent_count }}">0</span></div>
+  <div class="stat stat-bad reveal" style="--i:2"><span class="stat-label">Failed</span><span class="stat-value" data-count="{{ campaign.failed_count }}">0</span></div>
+</section>
+
+<div class="grid-2">
+  <section class="card reveal" style="--i:3">
+    <h2>Message template</h2>
+    <div class="mail-window"><div class="mail-body rendered">{{ campaign.body|linebreaks }}</div></div>
+  </section>
+  <section class="card reveal" style="--i:4">
+    <h2>Deliveries</h2>
+    <table class="table">
+      <thead><tr><th>Recipient</th><th>Status</th><th>Time</th></tr></thead>
+      <tbody>
+      {% for d in deliveries %}
+        <tr>
+          <td>{{ d.name }}<br><small class="muted">{{ d.email }}</small></td>
+          <td>
+            <span class="status status-{{ d.status }}">{{ d.get_status_display }}</span>
+            {% if d.error %}<br><small class="text-bad">{{ d.error|truncatechars:80 }}</small>{% endif %}
+          </td>
+          <td class="muted">{{ d.sent_at|date:"H:i:s" }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="3" class="muted">Nothing was sent yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}

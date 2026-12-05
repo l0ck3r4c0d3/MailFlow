@@ -1,0 +1,54 @@
+{% extends 'mailer/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="hero reveal">
+  <div>
+    <h1>Hello! Ready to reach your audience?</h1>
+    <p class="muted">Keep a list of contacts, write one message with placeholders and MailFlow sends a personal copy to everyone.</p>
+  </div>
+  <div class="mode-badge" title="Where emails go">
+    <span class="dot"></span> {{ mail_mode }}
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat reveal" style="--i:1"><span class="stat-label">Contacts</span><span class="stat-value" data-count="{{ stats.contacts }}">0</span></div>
+  <div class="stat reveal" style="--i:2"><span class="stat-label">Campaigns</span><span class="stat-value" data-count="{{ stats.campaigns }}">0</span></div>
+  <div class="stat stat-ok reveal" style="--i:3"><span class="stat-label">Emails sent</span><span class="stat-value" data-count="{{ stats.sent }}">0</span></div>
+  <div class="stat stat-bad reveal" style="--i:4"><span class="stat-label">Failed</span><span class="stat-value" data-count="{{ stats.failed }}">0</span></div>
+</section>
+
+<section class="card reveal" style="--i:5">
+  <div class="card-head">
+    <h2>Recent campaigns</h2>
+    <a class="btn btn-primary" href="{% url 'compose' %}">+ New email</a>
+  </div>
+  {% if campaigns %}
+  <table class="table">
+    <thead><tr><th>Subject</th><th>Created</th><th>Delivered</th><th></th></tr></thead>
+    <tbody>
+    {% for c in campaigns %}
+      <tr>
+        <td><strong>{{ c.subject }}</strong></td>
+        <td class="muted">{{ c.created_at|date:"d.m.Y H:i" }}</td>
+        <td>
+          {% with total=c.sent|add:c.failed %}
+          <div class="mini-progress" title="{{ c.sent }} sent, {{ c.failed }} failed">
+            <span style="--w: {% widthratio c.sent total|default:1 100 %}%"></span>
+          </div>
+          <small>{{ c.sent }} sent{% if c.failed %}, <span class="text-bad">{{ c.failed }} failed</span>{% endif %}</small>
+          {% endwith %}
+        </td>
+        <td><a href="{% url 'campaign_detail' c.pk %}">Details →</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <div class="empty">
+      <div class="empty-icon">📭</div>
+      <p>No campaigns yet. <a href="{% url 'contacts' %}">Add contacts</a> and send your first email.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

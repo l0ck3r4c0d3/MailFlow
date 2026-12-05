@@ -1,0 +1,86 @@
+{% extends 'mailer/base.html' %}
+{% block title %}New email{% endblock %}
+{% block content %}
+<div class="page-title reveal">
+  <h1>New email</h1>
+  <p class="muted">Write one message — every recipient gets a personal copy. Click a placeholder to insert it.</p>
+</div>
+
+{% if not contacts %}
+<section class="card reveal">
+  <div class="empty"><div class="empty-icon">👥</div>
+    <p>Your mailing list is empty. <a href="{% url 'contacts' %}">Add contacts first →</a></p></div>
+</section>
+{% else %}
+<form id="compose-form" action="{% url 'api_campaign_create' %}" data-send-url="{% url 'api_campaign_send' 0 0 %}" data-detail-url="{% url 'campaign_detail' 0 %}" novalidate>
+<div class="compose-grid">
+  <section class="card reveal" style="--i:1">
+    <label>Subject
+      <input name="subject" id="subject" maxlength="200" placeholder="e.g. Invitation for {first_name}" required>
+    </label>
+    <p class="field-error" data-error-for="subject"></p>
+
+    <div class="chips">
+      <span class="muted">Insert:</span>
+      <button type="button" class="chip" data-insert="{name}">{name}</button>
+      <button type="button" class="chip" data-insert="{first_name}">{first_name}</button>
+      <button type="button" class="chip" data-insert="{email}">{email}</button>
+    </div>
+    <label>Message
+      <textarea name="body" id="body" rows="11" placeholder="Hi {first_name},&#10;&#10;…" required></textarea>
+    </label>
+    <div class="row-between">
+      <p class="field-error" data-error-for="body"></p>
+      <small class="muted" id="char-count">0 characters</small>
+    </div>
+
+    <div class="card-head">
+      <h3>Recipients <span class="pill" id="selected-count">0</span></h3>
+      <label class="check"><input type="checkbox" id="select-all"> Select all</label>
+    </div>
+    <input id="recipient-search" class="search" type="search" placeholder="Filter recipients…">
+    <ul class="recipient-list" id="recipient-list">
+      {% for c in contacts %}
+      <li data-search="{{ c.name|lower }} {{ c.email }}">
+        <label class="check">
+          <input type="checkbox" name="recipients" value="{{ c.pk }}" {% if preselect == c.pk|stringformat:"d" %}checked{% endif %}>
+          <span class="avatar sm">{{ c.name|first|upper }}</span>
+          <span>{{ c.name }} <small class="muted">{{ c.email }}</small></span>
+        </label>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="field-error" data-error-for="recipients"></p>
+
+    <button class="btn btn-primary btn-lg" type="submit" id="send-btn">Send emails ✈</button>
+  </section>
+
+  <aside class="reveal" style="--i:2">
+    <div class="card preview">
+      <div class="card-head">
+        <h3>Live preview</h3>
+        <div class="preview-nav">
+          <button type="button" class="btn btn-sm" id="prev-recipient">‹</button>
+          <button type="button" class="btn btn-sm" id="next-recipient">›</button>
+        </div>
+      </div>
+      <div class="mail-window">
+        <div class="mail-meta"><span class="muted">To:</span> <span id="preview-to">—</span></div>
+        <div class="mail-meta"><span class="muted">Subject:</span> <strong id="preview-subject">—</strong></div>
+        <div class="mail-body" id="preview-body"><span class="muted">Start typing to see the message…</span></div>
+      </div>
+    </div>
+
+    <div class="card progress-card" id="progress-card" hidden>
+      <h3 id="progress-title">Sending…</h3>
+      <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+      <p class="muted" id="progress-text">0 / 0</p>
+      <ul class="send-log" id="send-log"></ul>
+      <a class="btn" id="progress-link" hidden>View report →</a>
+    </div>
+  </aside>
+</div>
+</form>
+{{ contacts_json|json_script:"contacts-data" }}
+{% endif %}
+{% endblock %}

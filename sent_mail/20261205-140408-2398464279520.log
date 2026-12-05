@@ -1,0 +1,45 @@
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============1483680642662201022=="
+Subject: Invitation to the Web Development Meetup, Janis!
+From: MailFlow <noreply@mailflow.local>
+To: Janis Ozols <janis.ozols@example.com>
+Date: Sat, 05 Dec 2026 11:04:08 +0000
+Message-ID: <179646864811.9804.17571036860422502570@fallen>
+
+--===============1483680642662201022==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello Janis Ozols,
+
+We are happy to invite you to our Web Development Meetup on Friday, 12 Decemb=
+er at 18:00 in room 304.
+
+We will show Django and React projects made in Laboratory Work N2. The invita=
+tion was sent to janis.ozols@example.com.
+
+See you there!
+MailFlow team
+
+--===============1483680642662201022==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<div style=3D"font-family:Segoe UI,Arial,sans-serif;font-size:15px;color:#1f2=
+937"><p>Hello Janis Ozols,</p>
+
+<p>We are happy to invite you to our Web Development Meetup on Friday, 12 Dec=
+ember at 18:00 in room 304.</p>
+
+<p>We will show Django and React projects made in Laboratory Work N2. The inv=
+itation was sent to janis.ozols@example.com.</p>
+
+<p>See you there!<br>MailFlow team</p><hr style=3D"border:none;border-top:1px=
+ solid #e5e7eb"><p style=3D"color:#6b7280;font-size:12px">Sent with MailFlow<=
+/p></div>
+
+--===============1483680642662201022==--
+
+-------------------------------------------------------------------------------
